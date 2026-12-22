@@ -131,15 +131,25 @@ flowchart LR
   - **`BS-Roformer`, `Mel-Band RoFormer`, `BS-PolarFormer` y `SubRoformer`** pueden aportar evidencia o estimaciones complementarias según su stem y procedencia. Su presencia, número o parecido no desplazan la base automáticamente ni cuentan como votos independientes.
 - **MATA y su adaptador:** se reutilizan observaciones y comparaciones guardadas. **MATA no selecciona, corrige, renderiza ni sobrescribe audio.** **`Librosa` queda excluida** de las dependencias e implementación de Prueba B, también cuando pudiera incorporarse indirectamente mediante otros componentes.
 
-### 3.4 Componentes reutilizables de Prueba A (`MOTOR_RR-MK`, solo lectura)
+### 3.4 Independencia estricta respecto de Prueba A (`MOTOR_RR-MK`) y referencias documentales no vinculantes
 
-Los resultados favorables comunicados por el usuario justifican partir de lo que ya funciona. Son evidencia de Prueba A, con alcance distinto al de Prueba B:
+> **Regla de independencia (aclaración obligatoria sobre el alcance de las citas de Prueba A):** Esta sección sustituye cualquier formulación ambigua previa sobre supuesta «reutilización prevista» de Prueba A y elimina toda autorización implícita para reutilizar, heredar, importar, adaptar, portar o incorporar componentes de `MOTOR_RR-MK` en `MOTOR_MVSEP-SGM`.
 
-| Componente existente *(referencias externas en `Project-Alice-SDV-SDI`)* | Reutilización prevista en Prueba B |
+- **`MOTOR_RR-MK` (Prueba A) permanece congelado, independiente e intocable.**
+- **`MOTOR_MVSEP-SGM` (Prueba B) tendrá diseño, arquitectura e implementación propios.**
+- **No se heredarán ni importarán automáticamente** código, algoritmos, fórmulas, interfaces, dependencias, configuraciones, resultados ni mecanismos internos de `MOTOR_RR-MK`.
+- **Los archivos de Prueba A citados a continuación no constituyen componentes autorizados para el desarrollo de Prueba B.**
+- **Su consulta documental no implica autorización de reutilización**, adaptación, porte ni incorporación en `MOTOR_MVSEP-SGM`.
+- **Cualquier eventual reutilización futura requerirá una decisión expresa y específica del propietario del proyecto.**
+- **Esa eventual decisión no autorizará modificar ni alterar `MOTOR_RR-MK`.**
+
+Las referencias externas siguientes se conservan **únicamente como antecedentes documentales no vinculantes** y no habilitan código, interfaces ni dependencias en Prueba B:
+
+| Archivo / referencia externa de Prueba A *(en `Project-Alice-SDV-SDI`)* | Carácter documental en Prueba B *(sin autorización de reutilización)* |
 |---|---|
-| Catálogo y motor de rutas (`alice_sdv_sdi/engines.py`) — `REFERENCIA EXTERNA NO VERIFICADA EN ESTE LOTE DOCUMENTAL` | Conservar símbolos, signos, orden, procedencia y respaldo. Las cuatro rutas de A (`rr-b`, `rr-a-minus-d`, `k-e` y `k-c-plus-d`) y sus resultados son **referencias de solo lectura**. El catálogo exploratorio no habilita rutas nuevas. |
-| CLI local de Prueba A (`termux_cli.py`), integración (`route_integration.py`) y ejecutor (`numeric_executor.py`) — `REFERENCIA EXTERNA NO VERIFICADA EN ESTE LOTE DOCUMENTAL` | Reutilizar lectura progresiva, álgebra por bloques, staging, cierre y publicación sin sobrescritura cuando encajen en el contrato de B. Conectar por interfaces de B con destinos separados. Una ruta local de A no sustituye la autorización de una operación nueva. |
-| S02 Nivel 1 (`docs/validacion/S02_ETAPA_2.md`) y hoja de evidencia (`HOJA_EVIDENCIA_S02_ELIS.md`) — `REFERENCIA EXTERNA NO VERIFICADA EN ESTE LOTE DOCUMENTAL` | Reutilizar expediente, trazabilidad y recomendación conservadora por rama. El selector publicado recomienda para revisión; no fusiona ni autoriza render. |
+| Catálogo y motor de rutas (`alice_sdv_sdi/engines.py`) — `REFERENCIA EXTERNA NO VERIFICADA EN ESTE LOTE DOCUMENTAL` | **Solo referencia documental no vinculante.** Las cuatro rutas de A (`rr-b`, `rr-a-minus-d`, `k-e` y `k-c-plus-d`) y sus resultados no constituyen componentes autorizados ni heredables para Prueba B. El catálogo exploratorio no habilita rutas nuevas. |
+| CLI local de Prueba A (`termux_cli.py`), integración (`route_integration.py`) y ejecutor (`numeric_executor.py`) — `REFERENCIA EXTERNA NO VERIFICADA EN ESTE LOTE DOCUMENTAL` | **Solo referencia documental no vinculante.** No se autoriza reutilizar, importar, adaptar ni portar este código, sus interfaces, configuraciones ni mecanismos internos hacia Prueba B. Una ruta local de A no sustituye la autorización de una operación nueva. |
+| S02 Nivel 1 (`docs/validacion/S02_ETAPA_2.md`) y hoja de evidencia (`HOJA_EVIDENCIA_S02_ELIS.md`) — `REFERENCIA EXTERNA NO VERIFICADA EN ESTE LOTE DOCUMENTAL` | **Solo referencia documental no vinculante.** No constituyen componentes ni expedientes heredables automáticamente por Prueba B; cualquier uso futuro requerirá decisión expresa y específica del propietario del proyecto sin modificar Prueba A. |
 
 ### 3.5 Correspondencia de nomenclaturas entre los documentos consolidados
 
@@ -347,7 +357,7 @@ verificar_manifiesto_antes_de_cualquier_limpieza_autorizada()
 
 ### 6.6 Etapas posteriores de Prueba B *(hoja de ruta documental; NO autoriza ejecución)*
 
-1. **Diseño detallado:** mapear interfaces reutilizables y separar artefactos A/B; consolidar catálogo, evidencia y respaldo por rama.
+1. **Diseño detallado:** definir el diseño, arquitectura e interfaces propias de Prueba B, manteniendo separación estricta respecto de Prueba A (sin reutilización automática); consolidar catálogo, evidencia y respaldo por rama.
 2. **Primera implementación autorizada:** conectar selector y ruta individual; definir contrato del motor de consensos (incl. rechazo y respaldo) antes de activar fusiones.
 3. **Incremento de consenso:** especificar y evaluar solo métodos con semántica, ecuación, coste, límites y respaldo pertinentes. Pruebas sintéticas futuras para signos, precisión, continuidad, memoria y abstención (sin repetir comprobaciones cerradas).
 4. **Evaluación posterior autorizada:** contrastar cada rama con las referencias de A y el `Mix`, separando datos técnicos de escucha. El usuario decide la aceptación sonora.
@@ -631,7 +641,7 @@ Función documentada: eliminación de reverberación vocal (y de otros stems) co
 | **C-10** | Alcance de modelos candidatos (`MDX23C`, `SCNet`, `HT-Demucs`, `Fullness`, `Ensembles`, `DeEffect`, `Choir`, `DTTNet`, `Denoise`, `Aspiration`) | `Informe` / `PROPUESTA` vs. `DISENO_FUNCIONAL` (§2) | `Informe` y `PROPUESTA` citan o recomiendan `HT-Demucs`, `SCNet`, `MDX23C`, *Fullness*, etc. `DISENO_FUNCIONAL` solo nombra explícitamente bases (`RR`, `K`) y cuatro complementos (`BS-Roformer`, `Mel-Band RoFormer`, `BS-PolarFormer`, `SubRoformer`), sin aprobar ni prohibir en su propio texto el resto del catálogo. | **PENDIENTE DE DECISIÓN DE CATÁLOGO:** los candidatos fuera de `RR`/`K` y los 4 complementos citados en §3.3 permanecen **exploratorios no aprobados** hasta consolidar el catálogo autorizado de Prueba B. |
 | **C-11** | Disponibilidad y cuota de `BS Roformer 124 bands` y `BS PolarFormer 124 bands` | `Informe` (§1.3, §1.5, §6.1, §11) vs. texto oficial MVSEP | El usuario reportó `5/5 free runs left` (captura 19:28) frente al aviso oficial *«temporalmente solo de pago»*, y PolarFormer 124b sin contador (captura 19:32). | **PENDIENTE:** discrepancia documental conservada tal como aparece; requiere contraste vigente con el catálogo efectivo de MVSEP antes de depender de esos modelos. |
 | **C-12** | Definición original de `[DEV]` en `Informe` vs. regla de mapeo | `Informe` (§0) vs. directriz de unificación | `Informe` usaba `[DEV]` para métricas autodeclaradas por desarrolladores (`SDR` en HF), mientras la directriz mapea `[DEV]` → `DES`/`DT`. | **DOCUMENTADO TRANSPARENTEMENTE (§2.2):** se preserva la regla acordada para propuestas/derivaciones y se marcan las métricas autodeclaradas explícitamente como `RP` (`[DEV]` en origen) sin elevarlas a `HD`. |
-| **C-13** | Proyectos de origen (`SDV-SDI_SGM` vs. `Project-Alice-SDV-SDI` / Prueba A vs. Prueba B) | Los 4 documentos | `Informe` refiere `SDV-SDI_SGM`; Alice declara no importar estructuras ni fórmulas de `SDV-SDI_SGM` ni `MQR`; `DISENO_FUNCIONAL` articula Prueba B reutilizando Prueba A (`MOTOR_RR-MK`) sin tocarla. | **RESUELTO EN JERARQUÍA:** este consolidado sirve al diseño de **`MOTOR_MVSEP-SGM` (Prueba B)** manteniendo `MOTOR_RR-MK` (Prueba A) independiente e intocable y sin importar decisiones externas no verificadas. |
+| **C-13** | Proyectos de origen (`SDV-SDI_SGM` vs. `Project-Alice-SDV-SDI` / Prueba A vs. Prueba B) | Los 4 documentos | `Informe` refiere `SDV-SDI_SGM`; Alice declara no importar estructuras ni fórmulas de `SDV-SDI_SGM` ni `MQR`; el texto fuente de `DISENO_FUNCIONAL` incluía menciones ambiguas a posible reutilización de Prueba A (`MOTOR_RR-MK`). | **RESUELTO EN JERARQUÍA Y ACLARADO EN §3.4:** este consolidado sirve exclusivamente al diseño propio de **`MOTOR_MVSEP-SGM` (Prueba B)**. **`MOTOR_RR-MK` (Prueba A) permanece congelado, independiente e intocable**, sin herencia ni reutilización automática; sus archivos citados son referencias documentales no vinculantes y cualquier reutilización futura requerirá decisión expresa y específica del propietario del proyecto sin autorizar modificar Prueba A. |
 
 ---
 
