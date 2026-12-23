@@ -6,7 +6,13 @@
 
 <!-- coderabbit-ai-generated-section:v1:d3ee7a56ad6e8601ccc6900b7e38ffe1d26ce80d571fbbaa8c9c106bd24cb558 -->
 
-**Proyecto:** Prueba B · **Estado:** entrega documental para revisión; no autoriza implementación, ejecución, procesamiento ni validación perceptual.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:872d0d96aa2f47168dedf9f26000b9d908ee1c46a30e7b813c80fb36a7991844 -->
+
+**Proyecto:** MOTOR_MVSEP-SGM · **Estado:** entrega documental para revisión; no autoriza implementación, ejecución, procesamiento ni validación perceptual.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 **Línea base:** [Diseño consolidado V1](DISENO_CONSOLIDADO_MOTOR_MVSEP_SGM_V1.md), commit `03643344ed699440ad271adebac636c923d83e27`.
 
@@ -14,7 +20,13 @@
 
 <!-- coderabbit-ai-generated-section:v1:fab3f095449060bf92661dfc95eb98b292f7ad17fb06dfe9592c5aee8592f87e -->
 
-**Alcance:** complementa al consolidado y no lo sustituye. Sus decisiones ratificadas prevalecen. Los contratos operativos de este documento precisan el diseño dentro de esos límites; donde faltan política, datos o autorización, el resultado es revisión o abstención, no una decisión inventada.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:497fc18a811a9959ace310fd8a71d4cdd63439db9c1f4acf4ae0414b900f0aa1 -->
+
+**Alcance:** Esta especificación complementa al consolidado y no lo sustituye. Sus decisiones ratificadas prevalecen. Los contratos operativos de este documento precisan el diseño dentro de esos límites; donde faltan política, datos o autorización, el resultado es revisión o abstención, no una decisión inventada.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 
