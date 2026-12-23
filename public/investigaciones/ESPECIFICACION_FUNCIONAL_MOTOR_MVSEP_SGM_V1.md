@@ -1,0 +1,185 @@
+<!-- coderabbit-ai-generated:v1 -->
+
+# Especificación funcional de MOTOR_MVSEP-SGM — V1
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:d3ee7a56ad6e8601ccc6900b7e38ffe1d26ce80d571fbbaa8c9c106bd24cb558 -->
+
+**Proyecto:** Prueba B · **Estado:** entrega documental para revisión; no autoriza implementación, ejecución, procesamiento ni validación perceptual.
+
+**Línea base:** [Diseño consolidado V1](DISENO_CONSOLIDADO_MOTOR_MVSEP_SGM_V1.md), commit `03643344ed699440ad271adebac636c923d83e27`.
+
+**Alcance:**
+
+<!-- /coderabbit-ai-generated:v1 --> complementa al consolidado y no lo sustituye. Sus decisiones ratificadas prevalecen. Los contratos operativos de este documento precisan el diseño dentro de esos límites; donde faltan política, datos o autorización, el resultado es revisión o abstención, no una decisión inventada.
+
+## 1. Autoridad, fuentes y nivel de evidencia
+
+1. Las instrucciones expresas del propietario y el consolidado V1, especialmente §§3–6 y 10–11, fijan la arquitectura y sus restricciones. Su §3.4 aclara y prevalece sobre las antiguas menciones de reutilización de Prueba A.
+2. Se consultó el [diseño funcional SDV–SDI V1 original](https://github.com/Yasuken1986/Antigravity/blob/1e08391c4a0dbbccb07cdc071e333135e88e20d6/Designe_MOTOR_MVSEP-SGM/DISENO_FUNCIONAL_MOTORES_ADAPTATIVOS_SDV_SDI_V1.md), §§2–10. Las referencias de ese texto a reutilización de Prueba A quedan desplazadas por la aclaración posterior del consolidado §3.4.
+3. Se consultó la [auditoría algebraica V1.2](https://github.com/Yasuken1986/Project-Alice-SDV-SDI/blob/88c73f77a638af6e3e81df355a8cd05281e6d430/AUDITORIA_RELACIONES_ALGEBRAICAS_SDV_SDI_V1.2.md), §§2–4 y 7–9, como antecedente documental. Su propuesta de verificaciones nuevas no prevalece sobre la política de no repetición. Las relaciones originales individuales de RR y Karaoke no se localizaron en las fuentes consultadas; la auditoría y el consolidado recogen sus relaciones **sin sustituir el contraste con los originales**.
+4. El [documento de continuidad del 13-12-2026](https://github.com/Yasuken1986/Antigravity-G-mini/blob/d2cf9bb720850d5f75c0c72647aa78d0da0dbc38/public/assets/aistudio/SDV-SDI_SGM_DOCUMENTO_MAESTRO_CONTINUIDAD_2026-12-13_3cfc859b.md) se consultó como antecedente, pero no se identificó como el **Maestro v3.0** solicitado. Tampoco se localizó el manual técnico RR-MK solicitado en los árboles consultados. No se atribuye contenido a esos documentos faltantes. Para cerrar su revisión se necesitan rutas y revisiones exactas.
+5. Se usaron las etiquetas del consolidado: **HD** hecho documentado en la fuente indicada; **RP** resultado externo publicado; **DT** deducción; **HIP** hipótesis; **DES** no especificado o no verificado; **PVA** validación perceptual pendiente. Una especificación de operación futura no demuestra que exista una implementación ni habilita una ejecución.
+
+## 2. Decisiones cerradas y límites
+
+| ID | Decisión cerrada | Trazabilidad |
+|---|---|---|
+| C01 | Un único `Mix` original, inmutable y compartido; SDV estima instrumental `Î` y produce `Mix − Î`; SDI estima voz `V̂` y produce `Mix − V̂`. Una rama no depende del resultado de la otra. | Rector §3.1–3.3 |
+| C02 | Reverb Removal (RR) es la base de SDV; Karaoke (K) la de SDI. S01 conserva la ruta individual base como referencia y respaldo, siempre sujeta a admisibilidad y autorización. No se desplaza la base por puntuación automática. | Rector §§3.3, 5.1–5.3 |
+| C03 | Los selectores deciden por rama; pueden proponer una ruta, alternativas o abstenerse. Las configuraciones, soportes, reglas y métodos no se imponen iguales. La aceptación sonora definitiva corresponde al usuario. | Rector §§3.3, 5 |
+| C04 | El motor de consenso existe en la arquitectura, pero cada método requiere habilitación específica; los resultados finales cerrados no regresan a la fusión. | Rector §§3.3, 5.3 |
+| C05 | RR-MK (Prueba A) está congelado, independiente e intocable. No heredar, importar, adaptar, portar ni reutilizar automáticamente código, algoritmos, fórmulas, interfaces, dependencias, configuración, resultados o mecanismos de A. Toda reutilización futura requiere autorización expresa y específica y nunca autoriza modificar A. | Rector §3.4; instrucciones de la tarea |
+| C06 | MATA solo aporta evidencia; no selecciona, corrige, renderiza ni sobrescribe. Librosa queda excluida directa e indirectamente. | Rector §§3.3, 6.1 |
+| C07 | No repetir las verificaciones cerradas de alineación, fase o carga. Una ausencia de evidencia se registra sin crearla. Solo un fallo concreto, verificable y material permite plantear su reconsideración con impacto documentado y autorización previa. | Rector §6.4; C-05 |
+| C08 | Salida futura WAV IEEE Float32, 44.100 Hz, estéreo L/R; cálculo interno FLOAT64, conversión solo al escribir final; sin normalización, ganancia, EQ, compresión, limitación ni dither. Cierre inmutable; residual solo diagnóstico. | Rector §§6.4–6.5 |
+
+**No hay aprobación implícita** de modelos complementarios, pesos, umbrales, reglas R1–R7, métodos de fusión, conmutación por regiones, pruebas nuevas o implementación. El catálogo exploratorio y los reportes publicados no declaran ganadores.
+
+## 3. Objetos, estados y transiciones funcionales
+
+Los identificadores y campos siguientes son contratos funcionales propuestos para B, no interfaces heredadas de A. Un registro siempre conserva identidad, versión, alcance, estado y motivo. Una operación futura solo puede usar evidencia cuya procedencia y alcance correspondan a sus operandos y a esa operación exacta.
+
+| Objeto | Estados funcionales y transición permitida | Condición de aceptación |
+|---|---|---|
+| Mix y artefacto | `DECLARADO` → `IDENTIFICADO` o `RECHAZADO`; cambio de contenido o configuración exige nueva identidad y reevaluación. | Identidad y hash observados, procedencia, semántica, formato y alcance registrados; identidad individual no prueba compatibilidad. |
+| Ruta / operación | `PROPUESTA` → `ADMISIBLE`, `PENDIENTE` o `RECHAZADA`. Solo `ADMISIBLE` pasa a evaluación; un cambio de padres, operación o evidencia reinicia su evaluación. | Cada operación interna y resta final cuenta con S06 favorable en su alcance; semántica y autorización completas. |
+| Decisión de rama | `EN_EVALUACION` → `RUTA_INDIVIDUAL`, `RESPALDO_BASE`, `CONSENSO_PROPUESTO`, `REQUIERE_REVISION`, `ABSTENCION` o `FALLO`. `CONSENSO_PROPUESTO` requiere autorización, controles y escucha antes de una elección final. | Rama, candidato, regla y versión, motivos, alternativas, evidencia y aceptación requerida quedan registrados. Una rama puede abstenerse aunque la otra avance. |
+| Entrega de cada rama | `NO_INICIADA` → `EN_STAGING` → `VERIFICADA` → `CONGELADA`; ante error → `FALLO`. Solo elección autorizada y admisible inicia staging. | Formato, integridad y hash comprobados; publicación completa sin sobrescritura. `FALLO` no publica parcial ni habilita limpieza. |
+| Residual | `NO_EVALUADO` → `DIAGNOSTICO` o `NO_COMPUTABLE`, con motivo. | Ambos finales congelados y operación admisible; registro separado sin modificar los finales. |
+
+S06 tiene estados propios: **A** permite evaluar la operación dentro del alcance respaldado; **B** deja pendiente una operación que requiere un intermedio no autorizado o acreditado; **C** bloquea la fusión. La falta de evidencia no se transforma en A. Registrar los estados nativos de MATA sin convertirlos en S06. Revisión significa información o autorización recuperable; abstención significa que no existe una elección admisible y autorizada con la evidencia disponible. Fallo describe un error operativo concreto; ninguno equivale a éxito.
+
+## 4. Coordinador y catálogo
+
+- **Propósito:** identificar el Mix y sus entradas, planificar recursos autorizados y coordinar dos flujos independientes. **Entradas:** Mix preparado, manifiesto, catálogo, disponibilidad, presupuesto y políticas por rama. **Salidas:** expediente por ejecución, referencias compartidas de solo lectura y planes de rama.
+- **Decisiones:** registrar una ejecución de familia una sola vez aunque aporte artefactos a ambas ramas; procesar secuencialmente cuando reduzca memoria, y solo permitir concurrencia con presupuesto suficiente y justificado. Resolver dependencias sin imponer que una rama espere el resultado de la otra.
+- **Dependencias y restricciones:** Mix WAV/FLAC 44.100 Hz estéreo L/R; salidas MVSEP WAV a la misma tasa y canales, profundidad variable según subtipo. El catálogo registra familia, modelo, checkpoint, versión, opciones efectivas, pasada, disponibilidad, semántica, hash y alcance de autorización; no inventa salidas por su nombre. RR y K son bases por función, no promesa de disponibilidad de un stem concreto.
+- **Errores / abstención:** Mix no identificable o modificado, formato no admitido, procedencia ausente, datos contradictorios, presupuesto insuficiente o lectura fallida → registrar motivo y detener lo afectado. No transformar entradas ni repetir pruebas cerradas para llenar lagunas.
+- **Aceptación:** cada rama recibe el mismo ID y hash de Mix, políticas y presupuesto propios; los artefactos no autorizados o desconocidos permanecen excluidos de las operaciones. Compartir procedencia no fusiona decisiones ni evidencia perceptual.
+
+## 5. Semántica y constructor de rutas
+
+Las letras se califican por **familia y pasada**. Son nomenclatura de trabajo, no una garantía del catálogo efectivo. Bajo relaciones ideales del rector §4.1: RR `A=B+D`, `E=D+C`, `Mix=B+D+C`; K `Mix=A+D`, `A=B+C`, `E=C+D`. Son modelos algebraicos, no prueba de cancelación real. `C_RR` y `D_RR` no equivalen a `C_K` y `D_K`.
+
+| Símbolo | RR | K |
+|---|---|---|
+| A | Restored: instrumental y voz principal, semántica de trabajo | instrumental con backings |
+| B | instrumental estimado | instrumental sin backings, pendiente de confirmar por salida |
+| C | reverb y posible contenido adicional/backings | backings con posible fuga de lead |
+| D | voz seca, no toda la voz | lead con posible fuga de backings |
+| E | estimación vocal completa | lead y backings estimados |
+
+| Rama | Referencia y candidatos funcionales (no activación) | Controles específicos |
+|---|---|---|
+| SDV | RR: `B_RR`, `A_RR − D_RR`, `Mix − E_RR`. K complementaria: `B_K`, `A_K − C_K`, `Mix − C_K − D_K`. | Confirmar componente instrumental; en K no confundir `A` con `B`; registrar riesgo de sustraer voz o instrumento. La doble resta con `Mix − E` depende de `E`, no constituye una fuente independiente. |
+| SDI | K: `E_K` o `C_K + D_K`. RR complementaria: `E_RR` o `D_RR + C_RR`. | Confirmar cobertura vocal y fugas; `D` sola no representa voz completa y `C_RR` puede incluir colas instrumentales. |
+
+- **Propósito y entradas:** construir recetas de estimación con Mix y artefactos de solo lectura, identidad, semántica, configuración y evidencia guardada. **Salida:** candidato y grafo de padres con fórmula versionada, orden y signos, ámbito, decisiones y estados por operación.
+- **Decisiones / dependencias:** una receta interna combina solo stems pertinentes de la misma pasada, modelo, checkpoint y configuración; no reconstruye una ruta cruzando pasadas. Se contrastan estimaciones completas de igual componente entre familias únicamente con semánticas, soportes y evidencia compatibles. Registrar `add_opt1` y `add_opt2` efectivos de K; los significados 0/1 figuran en la auditoría consultada §3.6, pero su vigencia en el catálogo efectivo sigue sin verificar. No inferir modos por nombres.
+- **Restricciones:** evaluar S06 para cada suma, resta o fusión y para la resta final, con Mix, soporte, L/R, escala, polaridad, fase y correspondencia según evidencia existente. Misma pasada, cabeceras iguales o lag de envolvente no bastan. La discrepancia local puede orientar escucha; no identifica por sí sola el error.
+- **Errores / abstención:** falta de padre, semántica o evidencia aplicable, fórmula o signos inconsistentes, modo desconocido o S06 B/C → pendiente o rechazo según el motivo; conservar respaldo válido o abstenerse. **Aceptación:** no se ofrece como admisible ninguna ruta incompleta ni se cuentan como independientes derivaciones de la misma pasada.
+
+## 6. Flujo SDV y flujo SDI
+
+### 6.1 SDV: conservar identidad vocal
+
+- **Propósito:** retirar del Mix una estimación instrumental conservando voz, respiraciones, articulaciones, coros, timbre, expresión, reverb vocal, dinámica y espacio. **Entradas:** Mix, candidatas RR y evidencia por operación; K u otros complementos solo con problema documentado y admisión pertinente. **Salida:** decisión SDV y, tras autorización futura, `Mix − Î`.
+- **Decisiones / dependencias:** evaluar primero RR admisible; comprobar por separado semántica del operando y evidencia perceptual del resultado. Contrastar K frente a RR solo cuando exista justificación y evidencia dentro de su alcance. Mantener la base admisible y aprobada si una alternativa no demuestra beneficio sin daño.
+- **Errores / abstención:** instrumental estimado con voz o colas vocales, contaminación instrumental restante, falta de cobertura o incompatibilidad → revisión de riesgo; si ninguna ruta es admisible y autorizada, abstención. **Aceptación:** elección trazable de instrumental, resta S06 admisible y revisión perceptual del usuario; ausencia de evidencia no acredita naturalidad.
+
+### 6.2 SDI: reducir voz sin vaciar la instrumental
+
+- **Propósito:** retirar del Mix voz estimada preservando cuerpo, timbre, ataques, transitorios, colas instrumentales y estéreo. **Entradas:** Mix, `E_K` o `C_K + D_K` bajo política y admisibilidad, más complementos justificados. **Salida:** decisión SDI y, tras autorización futura, `Mix − V̂`.
+- **Decisiones / dependencias:** comenzar por K; considerar RR para un problema vocal concreto, sin asumir que `C_RR` es reverb exclusivamente vocal. Registrar riesgos para lead, coros y espacio. Conservar K admisible y aprobada si el beneficio de otra ruta es incierto o amenaza instrumentos.
+- **Errores / abstención:** voz incompleta, duplicación, fugas, colas instrumentales retiradas o evidencia insuficiente → revisión; sin ruta admisible y autorizada, abstención. **Aceptación:** voz completa identificada según alcance, resta admisible y aceptación perceptual del usuario. Ninguna reducción vocal compensa automáticamente pérdida instrumental.
+
+## 7. Modelos, evaluación y selector adaptativo
+
+**Modelos.** RR y K proporcionan referencias para sus ramas. BS-Roformer, Mel-Band RoFormer, BS-PolarFormer y SubRoformer son complementos potenciales, sujetos a justificación técnica, semántica, procedencia, disponibilidad, autorización y evidencia pertinente. Los demás modelos citados en la investigación son exploratorios y su admisión al catálogo está pendiente. La arquitectura compartida o una salida parecida no prueban independencia de errores; modelos o derivaciones correlacionadas no se cuentan como votos independientes.
+
+**Evaluador de rutas.** Propósito: separar admisibilidad técnica, observaciones, riesgos y valoración perceptual. Entradas: rutas completas, S06, evidencia MATA aplicable y política por rama. Salidas: expediente con cobertura, riesgos y candidatos comparables; no declara calidad acústica por una cifra. Dependencias: identidad, semántica y soporte equivalentes para el contraste. Error o abstención: evidencia incompatible, parcial o contradictoria → registrar límites y solicitar revisión. Aceptación: una ruta es evaluable solo dentro de la cobertura acreditada; `COMPARABLE` no autoriza una resta.
+
+**Selector por rama.** Entradas: evaluaciones, base individual, presupuesto, regla versionada autorizada y, cuando exista, escucha identificada. Salida: estado de decisión de §3, alternativas y motivos. Selecciona primero una ruta individual; S02 (DCS recomienda candidato, DES propone subconjunto) solo opera bajo cobertura y regla aprobadas. R1–R7 son hipótesis, no políticas activas. La confianza expresa cobertura de requisitos y no una probabilidad de calidad ni una conclusión basada en un benchmark, acuerdo o género. Un desacuerdo orienta revisión y el acuerdo puede reflejar sesgo compartido. Si no hay regla autorizada o evidencia suficiente, mantener respaldo admisible y aprobado, pedir revisión o abstenerse. Aceptación: decisiones y evidencias separadas por rama; la recomendación técnica no suplanta al usuario.
+
+## 8. Consenso y fusión: condiciones de habilitación
+
+**Propósito:** proponer una estimación intermedia que atienda un defecto identificado, con un retorno individual conocido. **Entradas:** candidatos del mismo componente y rama, semántica y soporte compatibles, S06 aplicable a cada operación, política y método autorizados. **Salida:** propuesta identificada con objeto combinado, padres, configuración, alcance, riesgos y respaldo; nunca un final ya cerrado. **Dependencias:** autorización específica, justificación matemática, coste, límites, evidencia de beneficio y escucha del usuario. **Errores / abstención:** incompatibilidad, falta de autorización/evidencia, riesgo de cancelación, respaldo ausente o recursos insuficientes → rechazar propuesta y conservar ruta individual admisible o abstenerse. **Aceptación:** solo habilitar para render una elección con controles satisfechos y aceptación exigida; cantidad de candidatos, métricas o concordancia no bastan.
+
+| Método / función | Estado y condiciones por rama |
+|---|---|
+| S01 referencia individual | Activo en diseño; base disponible como respaldo cuando sea admisible y autorizada. |
+| S02 DCS/DES | Condicionado a regla explicable, cobertura y autorización; umbrales y R1–R7 pendientes. DES propone subconjunto, no fusiona. |
+| S03 ponderación interpretable | Opcional; autorización y calibración por rama y ámbito; evidencia de sesgo, varianza y covarianza de errores y escucha fuera del ajuste. No derivar covarianza solo del desacuerdo. La media aritmética es comparación experimental, no valor por defecto ni garantía de superar el mejor estimador. |
+| S04 desacuerdo | Diagnóstico; señala pasajes para revisión, no estima cuál candidato acierta. |
+| S05 residual | Diagnóstico posterior al cierre; condiciones y límites en §11. |
+| S06 admisibilidad | A/B/C según §3; aplicar a operación exacta usando evidencia ya disponible. |
+| S07 máscaras / guías | Condicionado a mapas o máscaras realmente disponibles, compatibles y autorizados; definir su semántica, soporte, ecuación, límites y retorno. No modificar finales cerrados. |
+| S08-A complejo o magnitud con fase de ancla | Condicionado a representaciones complejas del mismo componente, evidencia aplicable de relación de fase, definición del objeto, reconstrucción, riesgos y retorno. La fase de ancla no garantiza calidad. |
+| S08-B Wiener/MWF; S09 Huber o mediana geométrica compleja | Diferidos; no habilitar por cantidad de entradas. Una eventual propuesta deberá especificar hipótesis, recursos y evidencia; S09 prevé al menos tres estimaciones suficientemente diversas, condición necesaria no suficiente. |
+| S10 / S11 nivel 1 | Separación por objetivo y decisión global por canción. Las regiones documentan cobertura, desacuerdo y escucha; no conmutan audio en V1. Nivel 2 regional, conmutación cuadro a cuadro y métodos entrenados permanecen diferidos. |
+
+## 9. Evidencia, procedencia y MATA
+
+- **Propósito:** conservar evidencia independiente de la decisión y hacer recuperable su alcance. **Entradas:** manifestaciones de origen, hashes observados, parámetros, solicitudes y resultados MATA, decisiones y escucha. **Salidas:** registros versionados y referencias de solo lectura, incluidos estados nativos y motivos.
+- **Campos mínimos:** `run_id`, `song_id`, hash y fuente del Mix, formato, tasa, canales, frames y revisión; `source_id`, `candidate_id`, rama, componente y semántica confirmada o pendiente; familia, modelo, checkpoint, versión, opciones, pasada, padres y hashes; fórmula, orden, signos y S06 por operación; solicitud, observación, revisión, región, escala, origen real o sintético, límites, regla, alternativa y motivo; escucha con revisor, candidatos y hashes, pasajes, prioridades y resultado; final y hash, método de verificación y estado; residual o motivo de no computabilidad.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:446448de7a011d219e10c7d42c49169895c51ff176474abb80d091d8c3f936c9 -->
+
+- **Intercambio MATA:** entregar Mix y referencias a stems, operandos o resultados distintos, con finalidad PRE, POST o comparación, regiones en frames, canales y requisitos. Consumir PRE guardado, cobertura M1, correspondencia M2, observaciones M3, estados M4 y consolidación M5. Reutilizar registros solo con hash, parámetros, región, escala y revisión compatibles, y procedencia permitida para B. La referencia a registros existentes no autoriza importar resultados de RR-MK ni otros componentes de A: para ello se requiere autorización expresa y específica del propietario. M5 no repite mediciones ni amplía su alcance. Mix es contexto, no equivalente a voz o instrumental; diferencias de potencia no son espectro de diferencia de audio.
+
+<!-- /coderabbit-ai-generated:v1 -->
+- **Límites y decisiones:** M2 no emite `VERIFIED` operativo; M4 puede abstenerse. Conservar `NO_COMPARABLE`, `ABSTAINED`, `FAILED`, `synthetic_outcome` separado y solicitudes no atendidas. Un `COMPARABLE` eventual solo acredita el contraste de observaciones dentro de su ámbito: no acredita S06, una resta ni una selección. Si no hay PRE compatible, registrar ausencia; no producir uno nuevo bajo este encargo.
+- **Errores / abstención:** evidencia de otra revisión, región, señal, escala o propósito; identificación ambigua; contradicción; estado fallido o no comparable → no extrapolar; solicitar revisión o abstenerse. **Aceptación:** una decisión y cada operación pueden reconstruirse desde referencias con alcance y estado sin adjudicar resultados no emitidos.
+
+## 10. Protección y cierre de los finales
+
+- **Propósito / entradas / salidas:** producir en una etapa futura autorizada una entrega por rama a partir del Mix y la estimación elegida, con su decisión y S06; salida completa identificada y congelada o fallo registrado.
+- **Decisiones / dependencias:** decodificar según subtipo real; cálculo interno FLOAT64 sin cuantización intermedia a entero o FLOAT32; escribir progresivamente en staging privado y convertir a WAV IEEE Float32 solo al final. Mantener 44.100 Hz y estéreo L/R. Preservar índices absolutos, estado, solapamiento y cola entre bloques; presupuestar buffers, decodificación, FFT nativa, escritura, espacio temporal y concurrencia. No reducir precisión ni truncar para caber en memoria.
+- **Restricciones:** no remuestrear, realinear ni cambiar canales rutinariamente; no normalizar, ajustar ganancia, aplicar EQ, compresión, limitación o dither. No recortar muestras: si un valor no es finito o representable, abortar. Cerrar, verificar formato, integridad y hash antes de publicar sin sobrescribir; conservar entregas anteriores. Sin autorización de limpieza y manifiesto verificado, no limpiar; solo temporales propios son candidatos de limpieza autorizada.
+- **Errores / abstención:** espacio o memoria insuficientes, lectura/escritura fallida, valor no representable, verificación o publicación fallidas → `FALLO`, sin publicar parcial, sobrescribir ni habilitar limpieza. Adaptación externa necesaria pero no autorizada → abstención. **Aceptación:** final completo, verificable, identificado e inmutable; nunca vuelve a fusión o reparación.
+
+## 11. Residual diagnóstico
+
+- **Propósito / entradas / salida:** si ambos finales están congelados y la operación es admisible, registrar por separado `R = Mix − (SDV + SDI)`; en caso contrario `NO_COMPUTABLE` con motivo. Sus referencias deben identificar Mix, finales y alcance de evidencia.
+- **Decisiones / restricciones:** su valor pequeño o grande no atribuye errores a una rama, no mide calidad, no fija pesos y no garantiza recuperación de contenido. No optimizarlo, reinyectarlo, forzar suma al Mix ni cambiar finales. **Error / abstención:** final ausente, no congelado o S06 no favorable → no computar. **Aceptación:** diagnóstico separado, trazable y sin efecto sobre las decisiones o archivos cerrados.
+
+## 12. Secuencia operativa futura, condicionada a autorización
+
+1. Registrar Mix, manifiesto, presupuesto y políticas separadas. Reutilizar PRE compatible, o registrar ausencia. Identificar stems disponibles, sin ejecutar MVSEP por esta especificación.
+2. En cada rama, enumerar rutas base y complementarias justificadas; registrar padres, semántica y operaciones. Aplicar S06 con evidencia existente a cada operación exacta y a la resta final; dejar pendiente o rechazar lo no respaldado.
+3. Evaluar rutas individuales y observaciones MATA de alcance pertinente. Conservar estados nativos y riesgos. Elegir técnicamente una individual o respaldo según política autorizada, presentar alternativas o abstenerse; la otra rama conserva su decisión independiente.
+4. Si se propone un consenso, exigir los controles de §8 y escuchar según protocolo aprobado; sin ellos mantener una individual admisible y aprobada o abstenerse. El usuario conserva la aceptación sonora definitiva.
+5. Solo con elección, operación y render autorizados, escribir por rama en staging, verificar y congelar. Un fallo no entrega un parcial ni cambia otra entrega. Consolidar registros existentes.
+6. Con ambos finales congelados, evaluar admisibilidad del residual y registrarlo o declarar no computabilidad. Verificar manifiesto antes de cualquier limpieza autorizada.
+
+## 13. Pendientes, riesgos y condiciones para diseño técnico modular
+
+| ID | Pendiente o riesgo | Condición para avanzar / evidencia requerida |
+|---|---|---|
+| P01 | Maestro v3.0, textos originales de relaciones RR/K y manual RR-MK no localizados en fuentes consultadas. | Obtener rutas y revisiones del propietario; contrastar semántica y límites sin incorporar componentes de A. Hasta entonces, mantener `DES` y no afirmar revisión directa. |
+| P02 | Salidas reales A–E por variante, semántica `B_K`, opciones K y disponibilidad/cuotas. | Contraste documental del catálogo efectivo y origen de cada artefacto; sin ejecutar MVSEP ni repetir pruebas cerradas. La auditoría §3.6 documenta los valores observados de `add_opt2`, no acredita su vigencia actual. |
+| P03 | Catálogo complementario y cobertura de modelos. | Decisión explícita por modelo, stem, propósito, versión y rama; justificación técnica y autorización aplicable. |
+| P04 | Políticas S02, criterios de daño, reglas, umbrales y pesos S03/S07/S08-A. | Especificar y aprobar por rama, operación y ámbito; definir retorno y validación perceptual sin convertir hipótesis en hechos. |
+| P05 | Ausencia de correspondencia M2 operativa o evidencia para una combinación; cambios de configuración. | Registrar alcance y estados. Conservar base válida, pedir revisión o abstenerse; no inventar S06 A ni repetir verificaciones cerradas. |
+| P06 | Sesgos compartidos, fugas, cancelación, deterioro de voz, transitorios y estéreo. | Evidencia pertinente y protocolo de escucha con criterios de daño, comparaciones y revisión del usuario; sin declarar ganador por métricas. |
+| P07 | S08-B, S09, métodos entrenados y selección regional. | Permanecen diferidos; requieren propuesta, condiciones y autorización separadas. En V1 no hay conmutación regional. |
+| P08 | Protocolo perceptual y criterios de aceptación por canción. | Acordar pasajes, candidatos, referencias, prioridades y registro; aceptación final del usuario (`PVA`). |
+| P09 | Presupuesto de memoria, staging y continuidad numérica. | Diseño técnico debe especificar límites, representación, bloques y fallos; futuras mediciones solo con autorización y sin repetir ensayos cerrados. |
+
+**Puerta para diseño técnico modular:** conservar C01–C08 y los contratos de §§3–12; identificar por componente responsabilidades, entradas, salidas, estados, errores, abstenciones y trazabilidad; resolver P01 o registrar sus límites explícitamente; llevar P02–P09 como bloqueos específicos de método o decisión sin simular cierre. El diseño técnico puede especificar interfaces propias y un plan de validación futura, pero la implementación, la ejecución, las campañas y el procesamiento de audio requieren autorización separada. Un método sin condiciones aprobadas permanece deshabilitado.
+
+## 14. Trazabilidad al rector y cierre
+
+| Área | Rector | Especificación |
+|---|---|---|
+| Arquitectura, bases e independencia de A | §§3.1–3.4 | §§2, 4, 6, 7 |
+| Semántica, rutas y S06 | §4 | §§3, 5, 6 |
+| Selectores, consenso y regiones | §5 | §§6–8 |
+| MATA y registros | §§6.1–6.2 | §9 |
+| Secuencia, formato, cierre, residual y recursos | §§6.3–6.5 | §§10–12 |
+| Contradicciones y pendientes | §§10–11 | §§1, 2, 13 |
+
+Esta entrega es únicamente documental. No se implementó código, no se ejecutaron motores ni MVSEP y no se procesaron canciones o audio. La especificación no declara ganadores ni modifica RR-MK, el documento consolidado o los WAV finales.
