@@ -10,9 +10,15 @@
 
 **Línea base:** [Diseño consolidado V1](DISENO_CONSOLIDADO_MOTOR_MVSEP_SGM_V1.md), commit `03643344ed699440ad271adebac636c923d83e27`.
 
-**Alcance:**
+<!-- coderabbit-ai-generated:v1 -->
 
-<!-- /coderabbit-ai-generated:v1 --> complementa al consolidado y no lo sustituye. Sus decisiones ratificadas prevalecen. Los contratos operativos de este documento precisan el diseño dentro de esos límites; donde faltan política, datos o autorización, el resultado es revisión o abstención, no una decisión inventada.
+<!-- coderabbit-ai-generated-section:v1:fab3f095449060bf92661dfc95eb98b292f7ad17fb06dfe9592c5aee8592f87e -->
+
+**Alcance:** complementa al consolidado y no lo sustituye. Sus decisiones ratificadas prevalecen. Los contratos operativos de este documento precisan el diseño dentro de esos límites; donde faltan política, datos o autorización, el resultado es revisión o abstención, no una decisión inventada.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## 1. Autoridad, fuentes y nivel de evidencia
 
@@ -24,7 +30,13 @@
 
 <!-- /coderabbit-ai-generated:v1 -->
 2. Se consultó el [diseño funcional SDV–SDI V1 original](https://github.com/Yasuken1986/Antigravity/blob/1e08391c4a0dbbccb07cdc071e333135e88e20d6/Designe_MOTOR_MVSEP-SGM/DISENO_FUNCIONAL_MOTORES_ADAPTATIVOS_SDV_SDI_V1.md), §§2–10. Las referencias de ese texto a reutilización de Prueba A quedan desplazadas por la aclaración posterior del consolidado §3.4.
-3. Se consultó la [auditoría algebraica V1.2](https://github.com/Yasuken1986/Project-Alice-SDV-SDI/blob/88c73f77a638af6e3e81df355a8cd05281e6d430/AUDITORIA_RELACIONES_ALGEBRAICAS_SDV_SDI_V1.2.md), §§2–4 y 7–9, como antecedente documental. Su propuesta de verificaciones nuevas no prevalece sobre la política de no repetición. Las relaciones originales individuales de RR y Karaoke no se localizaron en las fuentes consultadas; la auditoría y el consolidado recogen sus relaciones **sin sustituir el contraste con los originales**.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:bbe5a15c02cb8b44f3a3d9b2c1773970e9e3264830197003658230805b43fdab -->
+
+3. Se consultó la [auditoría algebraica V1.2](https://github.com/Yasuken1986/Project-Alice-SDV-SDI/blob/88c73f77a638af6e3e81df355a8cd05281e6d430/AUDITORIA_RELACIONES_ALGEBRAICAS_SDV_SDI_V1.2.md), §§2–4 y 7–9, como antecedente documental. Su propuesta de verificaciones nuevas no prevalece sobre la política de no repetición. El contraste directo con los dos originales consta en §1.2.
+
+<!-- /coderabbit-ai-generated:v1 -->
 <!-- coderabbit-ai-generated:v1 -->
 
 <!-- coderabbit-ai-generated-section:v1:c010b687f5ecc56b547e61c2ea8d8708c2361331b277da7fb5b5dc780db4f917 -->
@@ -43,11 +55,29 @@
 
 - **Maestro v3.0 §§1.1–1.2, 6–7:** confirma RR como base SDV, K como base SDI, ramas independientes, Mix común, validación final del usuario, restricciones de formato y exclusión de Librosa. La arquitectura y las compuertas del consolidado permanecen sin cambios. Una mención general del Maestro §7.1 a evaluar componentes previos no autoriza reutilizar componentes de RR-MK: prevalece la prohibición específica C05 del encargo y del consolidado §3.4.
 - **Manual RR-MK §§1.2, 11.5, 12.1 y 14.1:** describe el alcance de Prueba A y declara que su recorrido local no acredita por sí mismo la procedencia, correspondencia, fase, polaridad o escala de las señales; también distingue componentes de Prueba B y componentes compartidos. El informe de una limitación de la CLI de A no invalida las verificaciones previamente cerradas ni acredita su cobertura para otra operación de B. Se mantiene C07: usar solo evidencia permitida y aplicable a su ámbito, sin repetir verificaciones cerradas salvo el procedimiento autorizado allí. No se transfiere código, fórmulas, interfaces, resultados ni mecanismos de A.
-- **Estado de evidencia:** el manual atribuye al usuario una aceptación auditiva y visual de una ejecución de A (§11.5); es un antecedente comunicado, no validación de B ni prueba de que sus candidatos sean superiores. Los dos documentos originales de relaciones RR y K siguen sin recibirse; sus relaciones permanecen pendientes de contraste directo (P01).
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:f8696def418d67ea46d1b9ddc46d239ecf259b17bc27bae99074bd03e7e79bb2 -->
+
+- **Estado de evidencia:** el manual atribuye al usuario una aceptación auditiva y visual de una ejecución de A (§11.5); es un antecedente comunicado, no validación de B ni prueba de que sus candidatos sean superiores. El contraste algebraico con los dos originales se registra en §1.2 y P01.
 
 <!-- /coderabbit-ai-generated:v1 -->
 
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:7ae9f37c0d0cbddf2432b468c190c40c6c736f757eb98fc5f80f1b7166004a21 -->
+
+### 1.2 Contraste directo de los originales algebraicos
+
+- **RR — «Relaciones en Reverb Removal.md»**, adjunto del propietario, SHA-256 `48a71f4a060a49ffc247d105f55d3783dcad380126a6f80b7727d12b5475a774`. Se contrastaron las definiciones, axiomas, ecuaciones empíricas, aislamientos, Eq 4 y Grupo 1. El aislamiento con cuatro términos atribuye a B una expresión que vale cero bajo los propios axiomas; la tabla resumen del original la clasifica correctamente como comprobación. Eq 4 tiene el valor ideal `C_RR − D_RR`; las explicaciones sobre su utilidad vocal son hipótesis, no criterios aprobados.
+- **K — «Sistema de Relaciones Algebraicas — Familia MVSEP Karaoke (Lead and Back Vocals).md»**, adjunto del propietario, SHA-256 `d19df5ec60cf592178e40bf5e07a16658762988bf12837dad7e505a8e0e6f7bb`. Se contrastaron §§1–8 y §10. Las descripciones de objetivo de §§4–5 y §10 están invertidas frente a la arquitectura rectora (C01); se corrige la correspondencia funcional conservando las fórmulas y las identidades. Las medias descritas en el original siguen siendo hipótesis.
+- **Alcance:** contraste documental cerrado. No se reproducen los ensayos reportados ni se adoptan los umbrales, propuestas de pruebas o criterios exploratorios de selección del original RR. Los hashes identifican los adjuntos revisados.
+
 ## 2. Decisiones cerradas y límites
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 | ID | Decisión cerrada | Trazabilidad |
 |---|---|---|
@@ -86,20 +116,78 @@ S06 tiene estados propios: **A** permite evaluar la operación dentro del alcanc
 
 ## 5. Semántica y constructor de rutas
 
-Las letras se califican por **familia y pasada**. Son nomenclatura de trabajo, no una garantía del catálogo efectivo. Bajo relaciones ideales del rector §4.1: RR `A=B+D`, `E=D+C`, `Mix=B+D+C`; K `Mix=A+D`, `A=B+C`, `E=C+D`. Son modelos algebraicos, no prueba de cancelación real. `C_RR` y `D_RR` no equivalen a `C_K` y `D_K`.
+<!-- coderabbit-ai-generated:v1 -->
 
-| Símbolo | RR | K |
+<!-- coderabbit-ai-generated-section:v1:a834178fc95318bf1ffab88af390e4975e66e7f3a56a7021fc1776a3cab920d2 -->
+
+Las letras se califican por **familia y pasada**. `M` identifica el mismo Mix Original en ambas ramas. La nomenclatura no garantiza que todas las salidas estén disponibles en el catálogo efectivo.
+
+| Símbolo | Reverb Removal (RR) | Karaoke (K) |
 |---|---|---|
-| A | Restored: instrumental y voz principal, semántica de trabajo | instrumental con backings |
-| B | instrumental estimado | instrumental sin backings, pendiente de confirmar por salida |
-| C | reverb y posible contenido adicional/backings | backings con posible fuga de lead |
-| D | voz seca, no toda la voz | lead con posible fuga de backings |
-| E | estimación vocal completa | lead y backings estimados |
+| A | `A_RR` = Restored | `A_K` = back-instrum |
+| B | `B_RR` = Instrument | `B_K` = instrum-only; confirmar semántica por salida |
+| C | `C_RR` = Reverb | `C_K` = vocals-back |
+| D | `D_RR` = Noreverb; voz seca en la semántica de trabajo | `D_K` = vocals-lead |
+| E | `E_RR` = Vocals | `E_K` = vocals-full |
+| M | Mix | Mix |
+
+### 5.1 Reverb Removal: identidades y aislamientos ideales
+
+Bajo la **convención positiva ideal** del rector §4.1: `A_RR = B_RR + D_RR`, `E_RR = D_RR + C_RR`, `M = B_RR + D_RR + C_RR`. Las siguientes igualdades se deducen de esos axiomas (`DT`); no establecen tolerancias ni garantizan cancelación en archivos reales.
+
+| Aislamiento o expresión | Igualdad ideal | Alcance |
+|---|---|---|
+| Instrument | `B_RR = A_RR − D_RR = M − E_RR` | Dos derivaciones de B; no constituyen votos independientes. |
+| Reverb | `C_RR = M − A_RR = E_RR − D_RR` | `E_RR − D_RR` exige la convención positiva. |
+| Noreverb | `D_RR = A_RR − B_RR = E_RR − C_RR = A_RR + E_RR − M` | `E_RR − C_RR` exige la convención positiva. La última expresión aísla D, no B. |
+| Vocals y Restored | `E_RR = M + D_RR − A_RR`; `A_RR = M + D_RR − E_RR` | Reordenaciones de la identidad maestra. |
+| Comprobación de consistencia | `A_RR + E_RR = M + D_RR`; `A_RR + E_RR − M − D_RR = 0` | Identidad de comprobación; el lado izquierdo de la segunda igualdad no estima B. |
+| Diferencia diagnóstica | `M + C_RR − A_RR − E_RR = C_RR − D_RR` | Bajo los axiomas positivos; no se espera nulidad general ni se habilita una ruta. |
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:1887c0bf24683eee3cf5256e3d96f154e07ea25e5af85393679af3832fa8cb09 -->
+
+Bajo los axiomas positivos, las comprobaciones de RR se expresan como `A_RR − B_RR − D_RR = 0`, `E_RR − D_RR − C_RR = 0`, `M − B_RR − E_RR = 0`, `M − A_RR − C_RR = 0` y `A_RR + E_RR − M − D_RR = 0`. Un residuo real mide discrepancia frente a la relación evaluada; no determina la calidad del modelo.
+
+**Observaciones empíricas reportadas por Will en el original RR (Eq 1–3):** `A_RR − D_RR = B_RR`, `M − (A_RR − D_RR) = E_RR` y `D_RR ± C_RR = E_RR`, con signo dependiente del modelo. Esta revisión no reprodujo esas observaciones. La polaridad se debe acreditar con evidencia pertinente al modelo y a la configuración efectivos antes de admitir la operación (S06). No se presume signo universal ni se repiten verificaciones cerradas por esta observación. La cancelación real o su tolerancia siguen sin acreditarse mediante la derivación ideal.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+### 5.2 Karaoke: identidades y correspondencia funcional
+
+Identidades ideales del rector §4.1: `A_K = B_K + C_K`, `E_K = C_K + D_K`, `M = B_K + C_K + D_K`, `M = A_K + D_K`. Las comprobaciones ideales se expresan con componentes de K: `A_K − B_K − C_K = 0`, `E_K − C_K − D_K = 0`, `M − B_K − C_K − D_K = 0`, `M − A_K − D_K = 0` y `M − B_K − E_K = 0`. La expresión `A_K + E_K − M − D_K = C_K − D_K` no es una prueba de nulidad de K.
+
+| Resultado | Componente retirado | Reconstrucciones Karaoke bajo los axiomas ideales |
+|---|---|---|
+| SDV (voz) | Estimación instrumental | `M − B_K`; `M − A_K + C_K`. |
+| SDI (instrumental) | Estimación vocal | `M − E_K`; `M − C_K − D_K`. |
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:fd6c7d7bc65b45b8c7ab7c6e99dfe3b20e8891b643a08197069d1dbd355fb488 -->
+
+Las relaciones empíricas son aproximadas: puede haber fuga de lead en `C_K` y fuga de backings en `D_K`. El original K §3 plantea como hipótesis empíricas `A_K − C_K ≈ B_K`, `M − (A_K − C_K) ≈ E_K` y `C_K + D_K ≈ E_K`. Según el original K §8 y la auditoría §3.6, `add_opt2=0` corresponde a usar tal cual y `add_opt2=1` a extracción vocal previa; registrar el modo efectivo y no intercambiar salidas de modos o pasadas distintos dentro de una derivación. La vigencia de esas opciones en el catálogo efectivo sigue pendiente (P02).
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+**Separación de familias:** `C_RR` (Reverb) y `D_RR` (Noreverb) no son `C_K` (vocals-back) ni `D_K` (vocals-lead). La semejanza formal de una ecuación no acredita equivalencia semántica, compatibilidad de artefactos ni un resultado acústico. Una hipótesis sobre fugas, cancelación o calidad requiere evidencia propia y no se deduce de estas igualdades.
+
+### 5.3 Estimaciones candidatas y admisibilidad
+
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:858840b6d1c76c09f86b2d46ab47105eba271e6bacadcd87362e3df3774b2e13 -->
 
 | Rama | Referencia y candidatos funcionales (no activación) | Controles específicos |
 |---|---|---|
 | SDV | RR: `B_RR`, `A_RR − D_RR`, `Mix − E_RR`. K complementaria: `B_K`, `A_K − C_K`, `Mix − C_K − D_K`. | Confirmar componente instrumental; en K no confundir `A` con `B`; registrar riesgo de sustraer voz o instrumento. La doble resta con `Mix − E` depende de `E`, no constituye una fuente independiente. |
-| SDI | K: `E_K` o `C_K + D_K`. RR complementaria: `E_RR` o `D_RR + C_RR`. | Confirmar cobertura vocal y fugas; `D` sola no representa voz completa y `C_RR` puede incluir colas instrumentales. |
+| SDI | K: `E_K` o `C_K + D_K`. RR complementaria: `E_RR` o `D_RR + C_RR` solo si la convención positiva está acreditada para el modelo y la configuración efectivos. | Confirmar cobertura vocal y fugas; `D` sola no representa voz completa y `C_RR` puede incluir colas instrumentales. |
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 - **Propósito y entradas:** construir recetas de estimación con Mix y artefactos de solo lectura, identidad, semántica, configuración y evidencia guardada. **Salida:** candidato y grafo de padres con fórmula versionada, orden y signos, ámbito, decisiones y estados por operación.
 - **Decisiones / dependencias:** una receta interna combina solo stems pertinentes de la misma pasada, modelo, checkpoint y configuración; no reconstruye una ruta cruzando pasadas. Se contrastan estimaciones completas de igual componente entre familias únicamente con semánticas, soportes y evidencia compatibles. Registrar `add_opt1` y `add_opt2` efectivos de K; los significados 0/1 figuran en la auditoría consultada §3.6, pero su vigencia en el catálogo efectivo sigue sin verificar. No inferir modos por nombres.
@@ -189,9 +277,17 @@ Las letras se califican por **familia y pasada**. Son nomenclatura de trabajo, n
 <!-- coderabbit-ai-generated-section:v1:79cedf4e130f2c4d0d9d7a1acd5263d7535796f54b752ae59f27bbdce9d3569d -->
 <!-- /coderabbit-ai-generated:v1 -->
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:2d729c3375fee517156dc047aaedb58b72a1910df15057b576b1d27fa9e1da87 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:45a2c61dbd750f4b0fdb933a36cfe0fd355cfe2619751656824b97346ca39d94 -->
+
 | ID | Pendiente o riesgo | Condición para avanzar / evidencia requerida |
 |---|---|---|
-| P01 | Maestro v3.0 y manual RR-MK recibidos y contrastados (§§1 y 1.1). Permanecen sin recibir los dos textos originales de relaciones RR/K. | Obtener los originales y sus revisiones del propietario; contrastar semántica y relaciones sin incorporar componentes de A. Hasta entonces el contraste directo permanece `DES`; la auditoría V1.2 y el consolidado no sustituyen a los originales. |
+| P01 | Contraste documental cerrado: originales RR y K consultados (§1.2); discrepancias corregidas en §5. | No acredita cumplimiento empírico para un modelo o configuración. La comprobación de catálogo sigue en P02. |
 | P02 | Salidas reales A–E por variante, semántica `B_K`, opciones K y disponibilidad/cuotas. | Contraste documental del catálogo efectivo y origen de cada artefacto; sin ejecutar MVSEP ni repetir pruebas cerradas. La auditoría §3.6 documenta los valores observados de `add_opt2`, no acredita su vigencia actual. |
 | P03 | Catálogo complementario y cobertura de modelos. | Decisión explícita por modelo, stem, propósito, versión y rama; justificación técnica y autorización aplicable. |
 | P04 | Políticas S02, criterios de daño, reglas, umbrales y pesos S03/S07/S08-A. | Especificar y aprobar por rama, operación y ámbito; definir retorno y validación perceptual sin convertir hipótesis en hechos. |
@@ -203,7 +299,17 @@ Las letras se califican por **familia y pasada**. Son nomenclatura de trabajo, n
 
 <!-- /coderabbit-ai-generated:v1 -->
 
-**Puerta para diseño técnico modular:** conservar C01–C08 y los contratos de §§3–12; identificar por componente responsabilidades, entradas, salidas, estados, errores, abstenciones y trazabilidad; resolver P01 o registrar sus límites explícitamente; llevar P02–P09 como bloqueos específicos de método o decisión sin simular cierre. El diseño técnico puede especificar interfaces propias y un plan de validación futura, pero la implementación, la ejecución, las campañas y el procesamiento de audio requieren autorización separada. Un método sin condiciones aprobadas permanece deshabilitado.
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:f1d0e1ba4130385de1409a22fe5d3f686ba70e93233d5db2a38ee2e9a598b600 -->
+
+**Puerta para diseño técnico modular:** conservar C01–C08 y los contratos de §§3–12; identificar por componente responsabilidades, entradas, salidas, estados, errores, abstenciones y trazabilidad; conservar el contraste documental de P01 y atender P02–P09 según el método o decisión afectados. El diseño técnico puede especificar interfaces propias y un plan de validación futura, pero la implementación, la ejecución, las campañas y el procesamiento de audio requieren autorización separada. Un método sin condiciones aprobadas permanece deshabilitado.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## 14. Trazabilidad al rector y cierre
 
@@ -214,15 +320,21 @@ Las letras se califican por **familia y pasada**. Son nomenclatura de trabajo, n
 <!-- coderabbit-ai-generated-section:v1:047a844db7273452c2dc12a6d762d5dfcc30bba001b439f8206c91754a19df5c -->
 <!-- /coderabbit-ai-generated:v1 -->
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:8c91dd91a73837f8bd94c12bda0c358533bf6dcd8ce32630cb35f1b60604e87a -->
+
 | Área | Rector | Especificación |
 |---|---|---|
 | Arquitectura, bases e independencia de A | §§3.1–3.4 | §§2, 4, 6, 7 |
-| Semántica, rutas y S06 | §4 | §§3, 5, 6 |
+| Semántica, rutas y S06 | §4; original RR (axiomas, aislamientos, Eq 3–4 y Grupo 1); original K §§1–8 y 10 | §§1.2, 3, 5, 6, 13 (P01) |
 | Selectores, consenso y regiones | §5 | §§6–8 |
 | MATA y registros | §§6.1–6.2 | §9 |
 | Secuencia, formato, cierre, residual y recursos | §§6.3–6.5 | §§10–12 |
 | Contradicciones y pendientes | §§10–11 | §§1, 2, 13 |
 | Continuidad y límites de A | Maestro v3.0 §§0, 1, 6–7; manual RR-MK §§1.2, 11.5, 12.1, 14.1 | §§1–2, 9, 13 |
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 
