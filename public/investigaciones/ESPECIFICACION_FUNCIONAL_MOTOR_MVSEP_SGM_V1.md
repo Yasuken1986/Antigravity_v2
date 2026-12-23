@@ -16,11 +16,36 @@
 
 ## 1. Autoridad, fuentes y nivel de evidencia
 
-1. Las instrucciones expresas del propietario y el consolidado V1, especialmente §§3–6 y 10–11, fijan la arquitectura y sus restricciones. Su §3.4 aclara y prevalece sobre las antiguas menciones de reutilización de Prueba A.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:5a2f7f3a2e54fe74034957d75d5085c21392c6c13f6538088918f400a7971d6f -->
+
+1. La instrucción expresa vigente del propietario prevalece. El Maestro v3.0 rige continuidad y gobierno; el consolidado V1, especialmente §§3–6 y 10–11, precisa la arquitectura funcional aprobada. Su §3.4 y la instrucción de esta tarea imponen independencia estricta de Prueba A, incluso frente a referencias más generales a reutilización de componentes previos.
+
+<!-- /coderabbit-ai-generated:v1 -->
 2. Se consultó el [diseño funcional SDV–SDI V1 original](https://github.com/Yasuken1986/Antigravity/blob/1e08391c4a0dbbccb07cdc071e333135e88e20d6/Designe_MOTOR_MVSEP-SGM/DISENO_FUNCIONAL_MOTORES_ADAPTATIVOS_SDV_SDI_V1.md), §§2–10. Las referencias de ese texto a reutilización de Prueba A quedan desplazadas por la aclaración posterior del consolidado §3.4.
 3. Se consultó la [auditoría algebraica V1.2](https://github.com/Yasuken1986/Project-Alice-SDV-SDI/blob/88c73f77a638af6e3e81df355a8cd05281e6d430/AUDITORIA_RELACIONES_ALGEBRAICAS_SDV_SDI_V1.2.md), §§2–4 y 7–9, como antecedente documental. Su propuesta de verificaciones nuevas no prevalece sobre la política de no repetición. Las relaciones originales individuales de RR y Karaoke no se localizaron en las fuentes consultadas; la auditoría y el consolidado recogen sus relaciones **sin sustituir el contraste con los originales**.
-4. El [documento de continuidad del 13-12-2026](https://github.com/Yasuken1986/Antigravity-G-mini/blob/d2cf9bb720850d5f75c0c72647aa78d0da0dbc38/public/assets/aistudio/SDV-SDI_SGM_DOCUMENTO_MAESTRO_CONTINUIDAD_2026-12-13_3cfc859b.md) se consultó como antecedente, pero no se identificó como el **Maestro v3.0** solicitado. Tampoco se localizó el manual técnico RR-MK solicitado en los árboles consultados. No se atribuye contenido a esos documentos faltantes. Para cerrar su revisión se necesitan rutas y revisiones exactas.
-5. Se usaron las etiquetas del consolidado: **HD** hecho documentado en la fuente indicada; **RP** resultado externo publicado; **DT** deducción; **HIP** hipótesis; **DES** no especificado o no verificado; **PVA** validación perceptual pendiente. Una especificación de operación futura no demuestra que exista una implementación ni habilita una ejecución.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:c010b687f5ecc56b547e61c2ea8d8708c2361331b277da7fb5b5dc780db4f917 -->
+
+4. **Maestro de continuidad v3.0:** `PROYECTO_ALICE_SDV_SDI_DOCUMENTO_MAESTRO_CONTINUIDAD_v3.0.md`, emitido el 21-12-2026; adjunto proporcionado por el propietario, SHA-256 `a36c8132e54b2a0b1d7d113528db2700a2369293a44f17a82314b8c8991bfb07`. Consultados §§0, 1, 5–7 y 9. Declara obsoleta la versión 2.0 para instrucciones operativas; las fuentes anteriores de continuidad quedan como antecedentes históricos, no como autoridad vigente.
+5. **Manual técnico RR-MK v1.0:** `MANUAL_TECNICO_FUNCIONAMIENTO_MOTOR_RR-MK.md`, corte 22-12-2026; adjunto proporcionado por el propietario, SHA-256 `ae5f88a17070abe3c8a94ea645187fbe865ca3e34cd915fb80b7dc000cd1ab89`. Consultados §§0–1, 11.5, 12.1 y 14 exclusivamente para delimitar Prueba A; no se ha verificado independientemente el código ni ejecutado el motor. Sus afirmaciones sobre código, pruebas y antecedentes son reportes del manual, no resultados nuevos de esta revisión.
+
+<!-- /coderabbit-ai-generated:v1 -->
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:14245f681ff68bca2bee84e55e6fcc32e83ba3c0fc5799951fb8e0dcabb90ad7 -->
+
+6. Se usaron las etiquetas del consolidado: **HD** hecho documentado en la fuente indicada; **RP** resultado externo publicado; **DT** deducción; **HIP** hipótesis; **DES** no especificado o no verificado; **PVA** validación perceptual pendiente. Una especificación de operación futura no demuestra que exista una implementación ni habilita una ejecución. Los hashes identifican los adjuntos consultados; no acreditan una publicación o revisión independiente de su contenido.
+
+### 1.1 Contraste de los adjuntos recibidos
+
+- **Maestro v3.0 §§1.1–1.2, 6–7:** confirma RR como base SDV, K como base SDI, ramas independientes, Mix común, validación final del usuario, restricciones de formato y exclusión de Librosa. La arquitectura y las compuertas del consolidado permanecen sin cambios. Una mención general del Maestro §7.1 a evaluar componentes previos no autoriza reutilizar componentes de RR-MK: prevalece la prohibición específica C05 del encargo y del consolidado §3.4.
+- **Manual RR-MK §§1.2, 11.5, 12.1 y 14.1:** describe el alcance de Prueba A y declara que su recorrido local no acredita por sí mismo la procedencia, correspondencia, fase, polaridad o escala de las señales; también distingue componentes de Prueba B y componentes compartidos. El informe de una limitación de la CLI de A no invalida las verificaciones previamente cerradas ni acredita su cobertura para otra operación de B. Se mantiene C07: usar solo evidencia permitida y aplicable a su ámbito, sin repetir verificaciones cerradas salvo el procedimiento autorizado allí. No se transfiere código, fórmulas, interfaces, resultados ni mecanismos de A.
+- **Estado de evidencia:** el manual atribuye al usuario una aceptación auditiva y visual de una ejecución de A (§11.5); es un antecedente comunicado, no validación de B ni prueba de que sus candidatos sean superiores. Los dos documentos originales de relaciones RR y K siguen sin recibirse; sus relaciones permanecen pendientes de contraste directo (P01).
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## 2. Decisiones cerradas y límites
 
@@ -157,9 +182,16 @@ Las letras se califican por **familia y pasada**. Son nomenclatura de trabajo, n
 
 ## 13. Pendientes, riesgos y condiciones para diseño técnico modular
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:70df0fd080d6e520234eb68f44a489b8d2a2e5c2bf8777a887b8f782ae054b38 -->
+
+<!-- coderabbit-ai-generated-section:v1:79cedf4e130f2c4d0d9d7a1acd5263d7535796f54b752ae59f27bbdce9d3569d -->
+<!-- /coderabbit-ai-generated:v1 -->
+
 | ID | Pendiente o riesgo | Condición para avanzar / evidencia requerida |
 |---|---|---|
-| P01 | Maestro v3.0, textos originales de relaciones RR/K y manual RR-MK no localizados en fuentes consultadas. | Obtener rutas y revisiones del propietario; contrastar semántica y límites sin incorporar componentes de A. Hasta entonces, mantener `DES` y no afirmar revisión directa. |
+| P01 | Maestro v3.0 y manual RR-MK recibidos y contrastados (§§1 y 1.1). Permanecen sin recibir los dos textos originales de relaciones RR/K. | Obtener los originales y sus revisiones del propietario; contrastar semántica y relaciones sin incorporar componentes de A. Hasta entonces el contraste directo permanece `DES`; la auditoría V1.2 y el consolidado no sustituyen a los originales. |
 | P02 | Salidas reales A–E por variante, semántica `B_K`, opciones K y disponibilidad/cuotas. | Contraste documental del catálogo efectivo y origen de cada artefacto; sin ejecutar MVSEP ni repetir pruebas cerradas. La auditoría §3.6 documenta los valores observados de `add_opt2`, no acredita su vigencia actual. |
 | P03 | Catálogo complementario y cobertura de modelos. | Decisión explícita por modelo, stem, propósito, versión y rama; justificación técnica y autorización aplicable. |
 | P04 | Políticas S02, criterios de daño, reglas, umbrales y pesos S03/S07/S08-A. | Especificar y aprobar por rama, operación y ámbito; definir retorno y validación perceptual sin convertir hipótesis en hechos. |
@@ -169,9 +201,18 @@ Las letras se califican por **familia y pasada**. Son nomenclatura de trabajo, n
 | P08 | Protocolo perceptual y criterios de aceptación por canción. | Acordar pasajes, candidatos, referencias, prioridades y registro; aceptación final del usuario (`PVA`). |
 | P09 | Presupuesto de memoria, staging y continuidad numérica. | Diseño técnico debe especificar límites, representación, bloques y fallos; futuras mediciones solo con autorización y sin repetir ensayos cerrados. |
 
+<!-- /coderabbit-ai-generated:v1 -->
+
 **Puerta para diseño técnico modular:** conservar C01–C08 y los contratos de §§3–12; identificar por componente responsabilidades, entradas, salidas, estados, errores, abstenciones y trazabilidad; resolver P01 o registrar sus límites explícitamente; llevar P02–P09 como bloqueos específicos de método o decisión sin simular cierre. El diseño técnico puede especificar interfaces propias y un plan de validación futura, pero la implementación, la ejecución, las campañas y el procesamiento de audio requieren autorización separada. Un método sin condiciones aprobadas permanece deshabilitado.
 
 ## 14. Trazabilidad al rector y cierre
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:9d4e0d85ccea27f3b4a9fb9f014b1965ae08fb40f75154bfcc28aaa3df2599ff -->
+
+<!-- coderabbit-ai-generated-section:v1:047a844db7273452c2dc12a6d762d5dfcc30bba001b439f8206c91754a19df5c -->
+<!-- /coderabbit-ai-generated:v1 -->
 
 | Área | Rector | Especificación |
 |---|---|---|
@@ -181,5 +222,8 @@ Las letras se califican por **familia y pasada**. Son nomenclatura de trabajo, n
 | MATA y registros | §§6.1–6.2 | §9 |
 | Secuencia, formato, cierre, residual y recursos | §§6.3–6.5 | §§10–12 |
 | Contradicciones y pendientes | §§10–11 | §§1, 2, 13 |
+| Continuidad y límites de A | Maestro v3.0 §§0, 1, 6–7; manual RR-MK §§1.2, 11.5, 12.1, 14.1 | §§1–2, 9, 13 |
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 Esta entrega es únicamente documental. No se implementó código, no se ejecutaron motores ni MVSEP y no se procesaron canciones o audio. La especificación no declara ganadores ni modifica RR-MK, el documento consolidado o los WAV finales.
